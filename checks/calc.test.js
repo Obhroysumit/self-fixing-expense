@@ -5,7 +5,7 @@ const site = process.env.SITE || path.resolve(import.meta.dirname, '../website/s
 const file = path.join(site, 'calc.js').replaceAll('\\', '/')
 const { getTotal } = await import(/* @vite-ignore */ file)
 
-test('total mein quantity count hoti hai', () => {
+test('quantity is counted in the total', () => {
   const items = [
     { price: 50, quantity: 3 },
     { price: 10, quantity: 5 },
@@ -13,6 +13,6 @@ test('total mein quantity count hoti hai', () => {
   expect(getTotal(items)).toBe(200)
 })
 
-test('khaali list ka total 0 hai', () => {
+test('total of an empty list is 0', () => {
   expect(getTotal([])).toBe(0)
 })

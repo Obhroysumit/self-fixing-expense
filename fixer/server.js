@@ -31,7 +31,7 @@ app.post('/api/reports', async (req, res) => {
   const prefix = 'data:image/png;base64,'
   if (typeof note !== 'string' || !note.trim() || note.length > 500 ||
       typeof image !== 'string' || !image.startsWith(prefix)) {
-    return res.status(400).json({ error: 'Note ya screenshot sahi nahi hai' })
+    return res.status(400).json({ error: 'Note or screenshot is not valid' })
   }
 
   const report = new Report({ note: note.trim() })
@@ -48,16 +48,16 @@ app.get('/api/reports', async (req, res) => {
 
 app.post('/api/undo', async (req, res) => {
   if (await Report.exists({ status: 'working' }))
-    return res.status(409).json({ error: 'Agent abhi kaam kar raha hai, thodi der baad try karein' })
+    return res.status(409).json({ error: 'The agent is working right now, please try again later' })
 
   const last = await Report.findOne({ status: 'fixed', commit: { $ne: null } }).sort({ updatedAt: -1 })
-  if (!last) return res.status(400).json({ error: 'Undo karne ko koi fix nahi' })
+  if (!last) return res.status(400).json({ error: 'No fix to undo' })
 
   try {
     await run('git', ['revert', '--no-edit', last.commit], { cwd: ROOT })
   } catch {
     await run('git', ['revert', '--abort'], { cwd: ROOT }).catch(() => {})
-    return res.status(500).json({ error: 'Undo fail hua' })
+    return res.status(500).json({ error: 'Undo failed' })
   }
   await last.updateOne({ status: 'undone' })
   res.json({ ok: true })

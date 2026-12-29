@@ -16,7 +16,7 @@ export default function ReportBug() {
     setShot(url)
   }
 
-  // screenshot ko canvas par dikhao
+  // show the screenshot on the canvas
   useEffect(() => {
     if (!shot) return
     const img = new Image()
@@ -69,7 +69,7 @@ export default function ReportBug() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ note, image }),
     }).catch(() => null)
-    if (!res?.ok) return alert('Report send nahi hui. Server check karein.')
+    if (!res?.ok) return alert('Report could not be sent. Please check the server.')
     close()
   }
 
@@ -81,7 +81,7 @@ export default function ReportBug() {
       {shot && (
         <div className="overlay">
           <div className="box">
-            <p>Problem par draw karein</p>
+            <p>Draw on the problem</p>
             <canvas
               ref={canvasRef}
               onPointerDown={start}
@@ -90,7 +90,7 @@ export default function ReportBug() {
               onPointerLeave={stop}
             />
             <textarea
-              placeholder="Kya galat hai?"
+              placeholder="What is wrong?"
               value={note}
               onChange={e => setNote(e.target.value)}
             />
