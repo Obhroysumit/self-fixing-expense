@@ -1,0 +1,97 @@
+import { useEffect, useRef, useState } from 'react'
+import { toPng } from 'html-to-image'
+
+export default function ReportBug() {
+  const [shot, setShot] = useState(null)
+  const [note, setNote] = useState('')
+  const canvasRef = useRef(null)
+  const drawing = useRef(false)
+
+  async function takeShot() {
+    const url = await toPng(document.body, {
+      backgroundColor: '#ffffff',
+      filter: node => !node.dataset?.report,
+    })
+    setShot(url)
+  }
+
+  // screenshot ko canvas par dikhao
+  useEffect(() => {
+    if (!shot) return
+    const img = new Image()
+    img.onload = () => {
+      const canvas = canvasRef.current
+      if (!canvas) return
+      canvas.width = img.width
+      canvas.height = img.height
+      canvas.getContext('2d').drawImage(img, 0, 0)
+    }
+    img.src = shot
+  }, [shot])
+
+  function point(e) {
+    const canvas = canvasRef.current
+    const box = canvas.getBoundingClientRect()
+    const scale = canvas.width / box.width
+    return [(e.clientX - box.left) * scale, (e.clientY - box.top) * scale]
+  }
+
+  function start(e) {
+    drawing.current = true
+    const ctx = canvasRef.current.getContext('2d')
+    ctx.strokeStyle = 'red'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(...point(e))
+  }
+
+  function move(e) {
+    if (!drawing.current) return
+    const ctx = canvasRef.current.getContext('2d')
+    ctx.lineTo(...point(e))
+    ctx.stroke()
+  }
+
+  function stop() {
+    drawing.current = false
+  }
+
+  function close() {
+    setShot(null)
+    setNote('')
+  }
+
+  function send() {
+    const image = canvasRef.current.toDataURL('image/png')
+    console.log('Report:', { note, image })
+    close()
+  }
+
+  return (
+    <div data-report="true">
+      <button onClick={takeShot}>Report a bug</button>
+
+      {shot && (
+        <div className="overlay">
+          <div className="box">
+            <p>Problem par draw karein</p>
+            <canvas
+              ref={canvasRef}
+              onPointerDown={start}
+              onPointerMove={move}
+              onPointerUp={stop}
+              onPointerLeave={stop}
+            />
+            <textarea
+              placeholder="Kya galat hai?"
+              value={note}
+              onChange={e => setNote(e.target.value)}
+            />
+            <button onClick={send} disabled={!note.trim()}>Send</button>
+            <button onClick={close}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

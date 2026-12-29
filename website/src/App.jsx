@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { getTotal } from './calc'
+import ReportBug from './ReportBug'
 
 const startItems = [
   { id: 1, name: 'Notebook', price: 50, quantity: 3 },
@@ -54,6 +55,7 @@ export default function App() {
       </table>
 
       <h2>Total: ₹{getTotal(items)}</h2>
+      <ReportBug />
     </main>
   )
 }

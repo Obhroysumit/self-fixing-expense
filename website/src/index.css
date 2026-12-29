@@ -4,3 +4,8 @@ form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 input, button { padding: 8px; font-size: 1rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); overflow: auto; padding: 20px; }
+.box { background: #fff; max-width: 700px; margin: auto; padding: 16px; }
+canvas { width: 100%; border: 1px solid #999; touch-action: none; cursor: crosshair; }
+textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 8px; }
