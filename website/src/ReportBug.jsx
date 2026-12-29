@@ -61,9 +61,14 @@ export default function ReportBug() {
     setNote('')
   }
 
-  function send() {
+   async function send() {
     const image = canvasRef.current.toDataURL('image/png')
-    console.log('Report:', { note, image })
+    const res = await fetch('/api/reports', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note, image }),
+    }).catch(() => null)
+    if (!res?.ok) return alert('Report send nahi hui. Server check karein.')
     close()
   }
 
