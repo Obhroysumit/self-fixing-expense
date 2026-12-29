@@ -2,6 +2,7 @@ import express from 'express'
 import mongoose from 'mongoose'
 import { mkdir, writeFile } from 'node:fs/promises'
 import dns from 'node:dns'
+import { startWorker } from './agent.js'
 
 process.loadEnvFile()
 dns.setServers(['8.8.8.8', '1.1.1.1'])
@@ -12,6 +13,7 @@ const Report = mongoose.model('Report', new mongoose.Schema({
   imagePath: String,
   status: { type: String, default: 'waiting' },
   message: { type: String, default: '' },
+  diff: String,
 }, { timestamps: true }))
 
 const app = express()
@@ -38,3 +40,4 @@ app.get('/api/reports', async (req, res) => {
 })
 
 app.listen(3001, '127.0.0.1', () => console.log('Server: http://127.0.0.1:3001'))
+startWorker(Report)

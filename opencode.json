@@ -1,1 +1,1 @@
-{ "permission": { "edit": "allow", "bash": "deny", "webfetch": "deny", "external_directory": "deny" } }
+{ "permission": { "edit": "allow", "bash": "deny", "webfetch": "deny", "websearch": "deny", "task": "deny", "external_directory": "deny" } }
