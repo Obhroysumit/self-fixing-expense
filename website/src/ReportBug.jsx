@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
+import StatusPanel from './StatusPanel'
 
 export default function ReportBug() {
   const [shot, setShot] = useState(null)
@@ -75,6 +76,7 @@ export default function ReportBug() {
   return (
     <div data-report="true">
       <button onClick={takeShot}>Report a bug</button>
+      <StatusPanel />
 
       {shot && (
         <div className="overlay">
