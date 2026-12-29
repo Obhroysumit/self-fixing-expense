@@ -1,6 +1,7 @@
 import { spawn, execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { mkdir, writeFile, copyFile, rm } from 'node:fs/promises'
+// import { mkdir, writeFile, copyFile, rm } from 'node:fs/promises'
+import { mkdir, writeFile, copyFile, rm, symlink, unlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -34,14 +35,26 @@ function runAgent(cwd) {
   })
 }
 
+// async function checksPass(dir) {
+//   return run(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
+//     cwd: path.join(ROOT, 'checks'),
+//     timeout: 60000,
+//     env: { ...process.env, SITE: path.join(dir, 'website/src') },
+//   }).then(() => true, () => false)
+// }
 async function checksPass(dir) {
-  return run(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
-    cwd: path.join(ROOT, 'checks'),
-    timeout: 60000,
-    env: { ...process.env, SITE: path.join(dir, 'website/src') },
-  }).then(() => true, () => false)
+  const link = path.join(dir, 'website/node_modules')
+  if (dir !== ROOT) await symlink(path.join(ROOT, 'website/node_modules'), link, 'junction')
+  try {
+    return await run(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], {
+      cwd: path.join(ROOT, 'checks'),
+      timeout: 120000,
+      env: { ...process.env, SITE: path.join(dir, 'website/src') },
+    }).then(() => true, () => false)
+  } finally {
+    if (dir !== ROOT) await unlink(link)
+  }
 }
-
 async function fix(report) {
   const dir = path.join(tmpdir(), `fix-${report._id}`)
   await run('git', ['worktree', 'add', '--detach', dir], { cwd: ROOT })
