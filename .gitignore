@@ -1,3 +1,4 @@
 node_modules/
 .env
 fixer/reports/
+fixer/db-data/
