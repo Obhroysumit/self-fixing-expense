@@ -1,5 +1,9 @@
 import { test, expect } from 'vitest'
-import { getTotal } from '../website/src/calc.js'
+import path from 'node:path'
+
+const site = process.env.SITE || path.resolve(import.meta.dirname, '../website/src')
+const file = path.join(site, 'calc.js').replaceAll('\\', '/')
+const { getTotal } = await import(/* @vite-ignore */ file)
 
 test('total mein quantity count hoti hai', () => {
   const items = [
