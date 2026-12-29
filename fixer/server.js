@@ -1,8 +1,14 @@
 import express from 'express'
 import mongoose from 'mongoose'
 import { mkdir, writeFile } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import path from 'node:path'
 import dns from 'node:dns'
 import { startWorker } from './agent.js'
+
+const run = promisify(execFile)
+const ROOT = path.resolve(import.meta.dirname, '..')
 
 process.loadEnvFile()
 dns.setServers(['8.8.8.8', '1.1.1.1'])
@@ -14,6 +20,7 @@ const Report = mongoose.model('Report', new mongoose.Schema({
   status: { type: String, default: 'waiting' },
   message: { type: String, default: '' },
   diff: String,
+  commit: String,
 }, { timestamps: true }))
 
 const app = express()
@@ -37,6 +44,23 @@ app.post('/api/reports', async (req, res) => {
 
 app.get('/api/reports', async (req, res) => {
   res.json(await Report.find().sort({ createdAt: 1 }))
+})
+
+app.post('/api/undo', async (req, res) => {
+  if (await Report.exists({ status: 'working' }))
+    return res.status(409).json({ error: 'Agent abhi kaam kar raha hai, thodi der baad try karein' })
+
+  const last = await Report.findOne({ status: 'fixed', commit: { $ne: null } }).sort({ updatedAt: -1 })
+  if (!last) return res.status(400).json({ error: 'Undo karne ko koi fix nahi' })
+
+  try {
+    await run('git', ['revert', '--no-edit', last.commit], { cwd: ROOT })
+  } catch {
+    await run('git', ['revert', '--abort'], { cwd: ROOT }).catch(() => {})
+    return res.status(500).json({ error: 'Undo fail hua' })
+  }
+  await last.updateOne({ status: 'undone' })
+  res.json({ ok: true })
 })
 
 app.listen(3001, '127.0.0.1', () => console.log('Server: http://127.0.0.1:3001'))

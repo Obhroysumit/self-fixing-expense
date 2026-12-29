@@ -57,7 +57,7 @@ async function fix(report) {
 
     if (answer.includes('NEEDS_INFO:')) return { message: answer }
     if (!files.length) return { message: `Agent ne kuch nahi badla. ${answer}` }
-    if (files.some(f => !f.startsWith('website/src/') || f.endsWith('ReportBug.jsx')))
+    if (files.some(f => !f.startsWith('website/src/') || /(ReportBug|StatusPanel)\.jsx$/.test(f)))
       return { message: `Agent ne mana ki hui file badli: ${files.join(', ')}` }
 
     const diff = (await run('git', ['diff'], { cwd: dir })).stdout
@@ -70,7 +70,8 @@ async function fix(report) {
     await run('git', ['commit', '-m', `Agent fix ${report._id}`], { cwd: dir })
     const commit = (await run('git', ['rev-parse', 'HEAD'], { cwd: dir })).stdout.trim()
     await run('git', ['cherry-pick', commit], { cwd: ROOT })
-    return { status: 'fixed', message: answer, diff }
+        const applied = (await run('git', ['rev-parse', 'HEAD'], { cwd: ROOT })).stdout.trim()
+    return { status: 'fixed', message: answer, diff, commit: applied }
   } finally {
     await rm(path.join(dir, '_report'), { recursive: true, force: true })
     await run('git', ['worktree', 'remove', '--force', dir], { cwd: ROOT })
