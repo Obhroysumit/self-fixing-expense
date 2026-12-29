@@ -50,7 +50,10 @@ async function checksPass(dir) {
       cwd: path.join(ROOT, 'checks'),
       timeout: 120000,
       env: { ...process.env, SITE: path.join(dir, 'website/src') },
-    }).then(() => true, () => false)
+    }).then(() => true, e => {
+  console.log(e.stdout, e.stderr)
+  return false
+})
   } finally {
     if (dir !== ROOT) await unlink(link)
   }
