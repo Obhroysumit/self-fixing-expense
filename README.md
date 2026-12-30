@@ -26,5 +26,6 @@ Time per fix: about 1 to 2 minutes (57 to 119 seconds in my runs) (time limit: 5
 - Free models may be withdrawn, and may keep the data sent to them.
 
 ## Not finished
-- Auto reload and a malicious note are not fully tested. Undo was tested through the API.
+- Auto reload is not fully tested. A malicious note was tried once and the agent did not follow it. Undo was tested through the API.
+
 
