@@ -1,12 +1,31 @@
-body { font-family: system-ui, sans-serif; background: #fff; color: #1a1a1a; }
-main { max-width: 600px; margin: 40px auto; padding: 0 16px; }
-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-input, button { padding: 8px; font-size: 1rem; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; font-family: 'Segoe UI', system-ui, sans-serif; background: #eef2ff; color: #111827; }
+main { max-width: 680px; margin: auto; padding: 32px; background: #fff; border-radius: 20px; border-top: 8px solid #4338ca; box-shadow: 0 20px 45px rgba(49,46,129,.18); }
+h1 { margin: 0 0 24px; font-size: 2rem; color: #312e81; }
+h2 { margin: 24px 0; padding: 20px 24px; text-align: right; background: #312e81; color: #fff; border-radius: 14px; }
 
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); overflow: auto; padding: 20px; }
-.box { background: #fff; max-width: 700px; margin: auto; padding: 16px; }
-canvas { width: 100%; border: 1px solid #999; touch-action: none; cursor: crosshair; }
-textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 8px; }
-h2 { color: #1a1a1a; }
+form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 24px; }
+input, textarea { width: 100%; min-width: 0; padding: 11px 12px; font: inherit; background: #fff; color: #111827; border: 1px solid #c7d2fe; border-radius: 10px; }
+input:focus, textarea:focus { outline: 3px solid #a5b4fc; border-color: #4338ca; }
+
+button { padding: 11px 18px; font: inherit; font-weight: 600; background: #4338ca; color: #fff; border: 0; border-radius: 10px; cursor: pointer; }
+button:hover { background: #3730a3; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+section button { margin-top: 12px; background: #fff; color: #3730a3; border: 1px solid #a5b4fc; }
+section button:hover { background: #eef2ff; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 12px; background: #eef2ff; color: #3730a3; font-size: .8rem; text-transform: uppercase; }
+td { padding: 14px 12px; border-bottom: 1px solid #e5e7eb; }
+tbody tr:hover { background: #f5f7ff; }
+
+ul { list-style: none; padding: 0; }
+li { margin-bottom: 10px; padding: 14px; background: #f9fafb; color: #374151; border-left: 4px solid #6366f1; border-radius: 10px; overflow-wrap: anywhere; font-size: .9rem; }
+
+.overlay { position: fixed; inset: 0; overflow: auto; padding: 20px; background: rgba(17,24,39,.75); }
+.box { max-width: 760px; margin: auto; padding: 20px; background: #fff; border-radius: 16px; }
+.box button { margin-right: 8px; }
+canvas { width: 100%; border: 2px dashed #6366f1; border-radius: 10px; touch-action: none; cursor: crosshair; }
+textarea { margin: 10px 0; }
+
+@media (max-width: 560px) { main { padding: 18px; } form { grid-template-columns: 1fr; } }
