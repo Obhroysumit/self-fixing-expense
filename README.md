@@ -1,4 +1,4 @@
-# Self-fixing expense list
+﻿# Self-fixing expense list
 
 ## Run (Windows)
 Needs Node.js, Git, a MongoDB Atlas cluster and OpenCode (`npm install -g opencode-ai`).
@@ -11,7 +11,7 @@ Needs Node.js, Git, a MongoDB Atlas cluster and OpenCode (`npm install -g openco
 
 ## Agent
 OpenCode with `opencode/mimo-v2.6-flash-free`. Cost per fix: 0 (free model).
-Time per fix: about ___ (time limit: 5 minutes).
+Time per fix: about 1 to 2 minutes (57 to 119 seconds in my runs) (time limit: 5 minutes).
 
 ## Decisions
 - OpenCode: I had no paid agent access.
@@ -26,4 +26,5 @@ Time per fix: about ___ (time limit: 5 minutes).
 - Free models may be withdrawn, and may keep the data sent to them.
 
 ## Not finished
-- Undo, auto reload, two quick reports and a malicious note are not fully tested.
+- Auto reload and a malicious note are not fully tested. Undo was tested through the API.
+
