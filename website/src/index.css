@@ -29,4 +29,3 @@ canvas { width: 100%; border: 2px dashed #6366f1; border-radius: 10px; touch-act
 textarea { margin: 10px 0; }
 
 @media (max-width: 560px) { main { padding: 18px; } form { grid-template-columns: 1fr; } }
-h2 { color: #4338ca; }
