@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import path from 'node:path'
 
 const URL = 'http://localhost:5173'
-const NOTE = 'The total is wrong, quantity is not counted'
+const NOTE = process.argv[2] || 'The total is wrong, quantity is not counted'
 
 const browser = await chromium.launch({ headless: false })
 const context = await browser.newContext({
