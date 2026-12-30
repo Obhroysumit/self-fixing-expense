@@ -3,3 +3,6 @@ node_modules/
 fixer/reports/
 fixer/db-data/
 checks/video/out/
+
+checks/video/build/
+checks/video/final.mp4
