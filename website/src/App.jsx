@@ -54,7 +54,7 @@ export default function App() {
         </tbody>
       </table>
 
-      <h2>Total: ₹{startItems.reduce((s, i) => s + i.price * i.quantity, 0)}</h2>
+      <h2>Total: ₹{getTotal(items)}</h2>
       <ReportBug />
     </main>
   )
