@@ -63,5 +63,11 @@ app.post('/api/undo', async (req, res) => {
   res.json({ ok: true })
 })
 
-app.listen(3001, '127.0.0.1', () => console.log('Server: http://127.0.0.1:3001'))
-startWorker(Report)
+app.listen(3001, '127.0.0.1', error => {
+  if (error) {
+    console.error('Could not start server:', error.message)
+    process.exit(1)
+  }
+  console.log('Server: http://127.0.0.1:3001')
+  startWorker(Report)
+})
