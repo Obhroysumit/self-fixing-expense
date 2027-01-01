@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { getTotal } from './calc'
 import ReportBug from './ReportBug'
 
@@ -9,7 +9,7 @@ const startItems = [
 
 function loadItems() {
   try {
-    return JSON.parse(localStorage.getItem('items')) || startItems
+    return JSON.parse(sessionStorage.getItem('items')) || startItems
   } catch {
     return startItems
   }
@@ -22,7 +22,7 @@ export default function App() {
   const [quantity, setQuantity] = useState('1')
 
   useEffect(() => {
-    localStorage.setItem('items', JSON.stringify(items))
+    sessionStorage.setItem('items', JSON.stringify(items))
   }, [items])
 
   function addItem(e) {
